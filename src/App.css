@@ -3,3 +3,48 @@
   height: 70px;
   overflow-y: auto;
 }
+.bodycontent{
+  margin:6rem 0 4rem;
+}
+.menulistname {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  background-color: #f1f3f6; /* soft pill-bar track */
+  border-radius: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.menulistname::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.menulistname li {
+  flex: 0 0 auto; /* prevent shrinking or wrapping */
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menulistname li:hover {
+  color: #111827;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+/* Active / selected item (e.g., "Asian Cuisine" in your screenshot) */
+.menulistname li.active{
+  background-color: #ffffff;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}

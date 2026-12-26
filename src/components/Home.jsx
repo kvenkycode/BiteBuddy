@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
-import FoodHeader from "./FoodHeader";
+import { useOutletContext } from "react-router";
 import Dishcard from "./Dishcard";
-import CompactFooter from "./CompactFooter";
 
 const Home = () => {
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isFilter, setIsFilter] = useState(false);
-  const [searchFilter, setSearchFilter] = useState("");
+  const { searchFilter } = useOutletContext();
   const searchedRecipes = data.filter((item) =>
     item.name.toLowerCase().includes(searchFilter.toLowerCase()),
   );
@@ -38,8 +37,6 @@ const Home = () => {
   return (
     <div>
       <div className="conatiner-fluid">
-        <FoodHeader setSearchFilter={setSearchFilter} />
-
         <div className="container ">
           {isLoading ? (
             <div className="d-flex flex-column justify-content-center align-items-center min-vh-100 text-center">
@@ -65,8 +62,6 @@ const Home = () => {
             </div>
           )}
         </div>
-
-        <CompactFooter />
       </div>
     </div>
   );

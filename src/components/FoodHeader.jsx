@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 
-const FoodHeader = ({setSearchFilter}) => {
+const FoodHeader = ({ setSearchFilter = () => {} }) => {
 
 const [isLogin, setIsLogin] = useState(true);  
 const [fillInput, setFillInput] = useState("");
@@ -40,6 +40,7 @@ let logStatus =  isLogin ? "login" : "logout"
             <li className="nav-item">
               <NavLink 
                 to="/" 
+                end
                 className={({ isActive }) => `nav-link fw-semibold ${isActive ? 'text-danger' : ''}`}
               >
                 Home
@@ -64,7 +65,14 @@ let logStatus =  isLogin ? "login" : "logout"
           </ul>
 
           {/* Search Bar */}
-          <form className="d-flex me-lg-3 my-2 my-lg-0 w-50 style={{ maxWidth: '250px' }}">
+          <form
+            className="d-flex me-lg-3 my-2 my-lg-0 w-50"
+            style={{ maxWidth: '250px' }}
+            onSubmit={(event) => {
+              event.preventDefault();
+              setSearchFilter(fillInput);
+            }}
+          >
             <div className="input-group">
               <input 
                 type="text" 
@@ -74,8 +82,7 @@ let logStatus =  isLogin ? "login" : "logout"
               value={fillInput}
                 onChange={(e)=> setFillInput(e.target.value)}
               />
-              <button className="btn btn-danger" type="button"
-              onClick={()=>setSearchFilter(fillInput)}
+              <button className="btn btn-danger" type="submit"
               >
                 <i className="bi bi-search"></i>
               </button>
